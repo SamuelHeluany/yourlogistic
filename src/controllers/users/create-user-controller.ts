@@ -36,8 +36,6 @@ export class CreateUserController {
 
       return response.status(201).json(userWithoutPassword);
     } catch (error) {
-      console.error(error);
-
       if (error instanceof AppError) {
         throw error;
       }

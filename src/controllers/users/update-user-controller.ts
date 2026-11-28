@@ -55,8 +55,6 @@ export class UpdateUserController {
 
       return response.status(200).json({ userWithoutPassword });
     } catch (error) {
-      console.error(error);
-
       if (error instanceof AppError) {
         throw error;
       }
