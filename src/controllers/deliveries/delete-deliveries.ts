@@ -5,14 +5,14 @@ import { Request, Response } from "express";
 
 export class DeleteDeliveryController {
   async execute(request: Request, response: Response) {
-    const deliveryId = request.params?.deliveryId;
+    const delivery_id = request.params?.deliveryId;
 
-    if (!checkIfIdIsValid(deliveryId)) {
+    if (!checkIfIdIsValid(delivery_id)) {
       return invalidIdResponse();
     }
 
     const delivery = await prisma.delivery.findUnique({
-      where: { id: deliveryId },
+      where: { id: delivery_id },
     });
 
     if (!delivery) {
@@ -20,7 +20,7 @@ export class DeleteDeliveryController {
     }
 
     const deletedDelivery = await prisma.delivery.delete({
-      where: { id: deliveryId },
+      where: { id: delivery_id },
     });
 
     return response.status(200).json({ deletedDelivery });

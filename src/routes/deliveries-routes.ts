@@ -20,6 +20,6 @@ deliveriesRoutes.post("/", deliveriesController.execute);
 deliveriesRoutes.get("/", getDeliveriesController.execute);
 
 // rota para dar update no status, passando o id do delivery como params
-deliveriesRoutes.patch("/:deliveryId", ensureAuthenticated, updateDeliveryController.execute);
+deliveriesRoutes.patch("/:delivery_id", ensureAuthenticated, updateDeliveryController.execute);
 deliveriesRoutes.patch("/:id/status", ensureAuthenticated, deliveryStatusController.update);
-deliveriesRoutes.delete("/:deliveryId", ensureAuthenticated, deleteDeliveryController.execute);
+deliveriesRoutes.delete("/:delivery_id", ensureAuthenticated, deleteDeliveryController.execute);

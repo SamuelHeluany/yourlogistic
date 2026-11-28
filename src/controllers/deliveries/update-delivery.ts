@@ -8,9 +8,9 @@ import { ZodError } from "zod";
 export class UpdateDeliveryController {
   async execute(request: Request, response: Response) {
     try {
-      const deliveryId = request.params?.deliveryId;
+      const delivery_id = request.params?.deliveryId;
 
-      if (!checkIfIdIsValid(deliveryId)) {
+      if (!checkIfIdIsValid(delivery_id)) {
         return invalidIdResponse();
       }
 
@@ -18,7 +18,7 @@ export class UpdateDeliveryController {
 
       const updatedDelivery = await prisma.delivery.update({
         where: {
-          id: deliveryId,
+          id: delivery_id,
         },
         data: {
           description,
