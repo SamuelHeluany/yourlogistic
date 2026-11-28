@@ -33,7 +33,7 @@ describe("CreateUserController", () => {
     const response = await request(app).post("/users").send({
       name: "Duplicate users",
       email: "testuser@teste.com",
-      password: "testpassword123",
+      password: "testemail123",
     });
     // expera o status 400
     expect(response.status).toBe(400);
@@ -45,10 +45,32 @@ describe("CreateUserController", () => {
     const response = await request(app).post("/users").send({
       name: "Test user email",
       email: "testuserteste.com",
-      password: "testpassword123",
+      password: "testvalidemail123",
     });
 
     expect(response.status).toBe(400);
-    expect(response.body.message).toBe("Validation error");
+    expect(response.body.message).toBe("Email must be valid.");
+  });
+
+  it("should throw a validation error if password has less then 6 characters", async () => {
+    const response = await request(app).post("/users").send({
+      name: "Test user email",
+      email: "teste@teste.com",
+      password: "123",
+    });
+
+    expect(response.status).toBe(400);
+    expect(response.body.message).toBe("Password must be least at 6 characters.");
+  });
+
+  it("should throw a validation error if name is empty", async () => {
+    const response = await request(app).post("/users").send({
+      name: "     ",
+      email: "teste@teste.com",
+      password: "testemptyname123",
+    });
+
+    expect(response.status).toBe(400);
+    expect(response.body.message).toBe("Name is required.");
   });
 });
