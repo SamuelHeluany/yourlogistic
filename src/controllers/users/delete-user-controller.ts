@@ -5,14 +5,14 @@ import { Request, Response } from "express";
 
 export class DeleteUserController {
   async execute(request: Request, response: Response) {
-    const userId = request.params?.userId;
+    const user_id = request.params?.userId;
 
-    if (!checkIfIdIsValid(userId)) {
+    if (!checkIfIdIsValid(user_id)) {
       return invalidIdResponse();
     }
 
     const user = await prisma.user.findUnique({
-      where: { id: userId },
+      where: { id: user_id },
     });
 
     if (!user) {
@@ -21,7 +21,7 @@ export class DeleteUserController {
 
     const deletedUser = await prisma.user.delete({
       where: {
-        id: userId,
+        id: user_id,
       },
     });
 

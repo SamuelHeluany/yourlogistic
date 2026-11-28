@@ -11,10 +11,18 @@ import { ZodError } from "zod";
 export class UpdateUserController {
   async execute(request: Request, response: Response) {
     try {
-      const userId = request.params?.userId;
+      const user_id = request.params?.userId;
 
-      if (!checkIfIdIsValid(userId)) {
+      if (!checkIfIdIsValid(user_id)) {
         return invalidIdResponse();
+      }
+
+      const user = await prisma.user.findUnique({
+        where: { id: user_id },
+      });
+
+      if (!user) {
+        throw new AppError("User not found", 404);
       }
 
       const data = updateUserSchema.parse(request.body);
@@ -38,7 +46,7 @@ export class UpdateUserController {
 
       const updatedUser = await prisma.user.update({
         where: {
-          id: userId,
+          id: user_id,
         },
         data: userUpdated,
       });
