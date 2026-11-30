@@ -5,7 +5,7 @@ import { verifyUserAuthorization } from "@/middlewares/verify-user-authorization
 import { DeliveryStatusController } from "@/controllers/deliveries/update-delivery-status-controller.js";
 import { GetDeliveriesController } from "@/controllers/deliveries/get-deliveries-controller.js";
 import { UpdateDeliveryController } from "@/controllers/deliveries/update-delivery.js";
-import { DeleteDeliveryController } from "@/controllers/deliveries/delete-deliveries.js";
+import { DeleteDeliveryController } from "@/controllers/deliveries/delete-delivery-controller.js";
 
 export const deliveriesRoutes = Router();
 const deliveriesController = new DeliveriesController();
