@@ -62,7 +62,6 @@ describe("UpdateUserController", () => {
       .send({
         email: "testeupdate@teste.com",
       });
-    console.log(response.status, response.body);
     expect(response.status).toBe(200);
     expect(response.body.userWithoutPassword.email).toBe("testeupdate@teste.com");
     expect(response.body.userWithoutPassword.name).toBe(user.name);

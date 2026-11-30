@@ -39,7 +39,7 @@ describe("DeleteUserController", () => {
     const response = await request(app)
       .delete("/users/e44dfed0-4035-4e8a-9cdc-14862b28c2ee")
       .set("Authorization", `Bearer ${token}`);
-    console.log(response.status, response.body);
+
     expect(response.status).toBe(404);
     expect(response.body.message).toBe("User not found");
   });
