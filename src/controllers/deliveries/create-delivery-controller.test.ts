@@ -29,4 +29,21 @@ describe("CreateDeliveryController", () => {
       });
     expect(response.status).toBe(201);
   });
+
+  it("should throw an error if user_id not exists", async () => {
+    const user = await createTestUser(DOMAIN, "sale");
+    const testUserId = "bb8c1060-d1bb-406c-919f-f13c1ec6e9d1";
+    const token = await login(user.email, user.plainPassword);
+
+    const response = await request(app)
+      .post("/deliveries/")
+      .set("Authorization", `Bearer ${token}`)
+      .send({
+        user_id: testUserId,
+        description: "Teste create delivery test",
+      });
+
+    expect(response.status).toBe(404);
+    expect(response.body.message).toBe("User not found.");
+  });
 });
