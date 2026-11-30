@@ -1,7 +1,7 @@
 import { prisma } from "@/database/prisma.js";
 import { updateDeliverySchema } from "@/schema/deliveries/update-delivery.js";
 import { AppError } from "@/utils/app-error.js";
-import { checkIfIdIsValid, invalidIdResponse } from "@/utils/validation.js";
+import { checkIfIdIsValid } from "@/utils/validation.js";
 import { Request, Response } from "express";
 import { ZodError } from "zod";
 
@@ -11,7 +11,6 @@ export class UpdateDeliveryController {
       const delivery_id = request.params?.deliveryId;
 
       if (!checkIfIdIsValid(delivery_id)) {
-        return invalidIdResponse();
       }
 
       const { description } = updateDeliverySchema.parse(request.body);

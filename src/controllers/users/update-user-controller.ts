@@ -1,7 +1,7 @@
 import { prisma } from "@/database/prisma.js";
 import { updateUserSchema } from "@/schema/users/update-user.js";
 import { AppError } from "@/utils/app-error.js";
-import { checkIfIdIsValid, invalidIdResponse } from "@/utils/validation.js";
+import { checkIfIdIsValid } from "@/utils/validation.js";
 import { hash } from "bcrypt";
 import { Request, Response } from "express";
 import { ZodError } from "zod";
@@ -14,7 +14,7 @@ export class UpdateUserController {
       const user_id = request.params?.userId;
 
       if (!checkIfIdIsValid(user_id)) {
-        return invalidIdResponse();
+        throw new AppError("Invalid user ID.", 400);
       }
 
       const user = await prisma.user.findUnique({
