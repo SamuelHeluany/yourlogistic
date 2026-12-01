@@ -60,7 +60,7 @@ describe("UpdateUserController", () => {
       .patch(`/users/${user.id}`)
       .set("Authorization", `Bearer ${token}`)
       .send({
-        email: "testeupdate@teste.com",
+        email: newDOMAIN,
       });
     expect(response.status).toBe(200);
     expect(response.body.userWithoutPassword.email).toBe("testeupdate@teste.com");
