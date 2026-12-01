@@ -27,7 +27,6 @@ describe("UpdateDeliveryController", () => {
       .set("Authorization", `Bearer ${token}`)
       .send({ description: "New update description" });
 
-    console.log(response.body, response.status);
     expect(response.status).toBe(200);
     expect(response.body.updatedDelivery.description).toBe("New update description");
   });
