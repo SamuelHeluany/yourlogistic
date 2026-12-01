@@ -8,9 +8,20 @@ import { ZodError } from "zod";
 export class UpdateDeliveryController {
   async execute(request: Request, response: Response) {
     try {
-      const delivery_id = request.params?.deliveryId;
+      const delivery_id = request.params?.delivery_id;
 
       if (!checkIfIdIsValid(delivery_id)) {
+        throw new AppError("Invalid delivery ID.", 400);
+      }
+
+      const delivery = await prisma.delivery.findUnique({
+        where: {
+          id: delivery_id,
+        },
+      });
+
+      if (!delivery) {
+        throw new AppError("Delivery not found", 404);
       }
 
       const { description } = updateDeliverySchema.parse(request.body);
@@ -26,7 +37,10 @@ export class UpdateDeliveryController {
 
       return response.status(200).json({ updatedDelivery });
     } catch (error) {
-      console.error(error);
+      if (error instanceof AppError) {
+        throw error;
+      }
+
       if (error instanceof ZodError) {
         throw new AppError(error.issues.map((i) => i.message).join(", "), 400);
       }
