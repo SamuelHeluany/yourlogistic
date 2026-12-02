@@ -1,4 +1,4 @@
-import { SessionsController } from "@/controllers/sessions-controller.js";
+import { SessionsController } from "@/controllers/sessions/sessions-controller.js";
 import { Router } from "express";
 
 export const sessionRoutes = Router();
