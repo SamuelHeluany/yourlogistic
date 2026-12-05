@@ -45,23 +45,4 @@ export class DeliveryLogsController {
       throw new AppError("Server error.", 500);
     }
   }
-
-  async show(request: Request, response: Response) {
-    const { delivery_id } = deliveryLogsParamsSchema.parse(request.params);
-    // get no delivery especifico com seu respectivo log
-    const delivery = await prisma.delivery.findUnique({
-      where: {
-        id: delivery_id,
-      },
-      include: {
-        logs: { select: { updatedAt: true, description: true } },
-      },
-    });
-    // verifica se o usuário é um cliente(costumer) e verificar se o ID dele é diferente do ID desse pedido, se sim, retorna erro
-    if (request.user?.role === "costumer" && request.user.id !== delivery?.userId) {
-      throw new AppError("The user can only view their deliveries.", 401);
-    }
-
-    return response.json(delivery);
-  }
 }
