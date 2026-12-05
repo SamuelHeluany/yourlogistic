@@ -20,9 +20,34 @@ export class DeliveryStatusController {
         throw new AppError("Delivery not found", 404);
       }
 
-      if (request.body.status !== "shipped") {
-        throw new AppError("The status can only be changed to shipped", 400);
+      if (request.body.status === "delivered" && delivery.status === "processing") {
+        throw new AppError(
+          `The status can only be changed to shipped. Delivery status: ${delivery.status}`,
+          400,
+        );
       }
+
+      if (request.body.status === "shipped" && delivery.status === "delivered") {
+        throw new AppError(`Order delivered. Delivery status: ${delivery.status}`, 400);
+      }
+
+      if (request.body.status === "processing" && delivery.status === "processing") {
+        throw new AppError(
+          `Your status already processing. Delivery status: ${delivery.status}`,
+          400,
+        );
+      }
+
+      if (
+        (request.body.status === "processing" && delivery.status === "shipped") ||
+        delivery.status === "delivered"
+      ) {
+        throw new AppError(
+          `Status cant be update to processing. Delivery status: ${delivery.status}`,
+          400,
+        );
+      }
+
       const updateStatusDelivery = await prisma.delivery.update({
         data: {
           status,

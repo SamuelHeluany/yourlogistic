@@ -45,7 +45,7 @@ describe("UpdateStatusDeliveryController", () => {
     expect(response.body.message).toBe("Delivery not found");
   });
 
-  it("throw an error if the status is different from shipped", async () => {
+  it("throw an error if update status to delivered but delivery status is processing", async () => {
     const user = await createTestUser(DOMAIN, "sale");
     const token = await login(user.email, user.plainPassword);
     const delivery = await createTestDelivery(user.id);
@@ -56,10 +56,26 @@ describe("UpdateStatusDeliveryController", () => {
       .send({ status: "delivered" });
 
     expect(response.status).toBe(400);
-    expect(response.body.message).toBe("The status can only be changed to shipped");
+    expect(response.body.message).toBe(
+      `The status can only be changed to shipped. Delivery status: ${delivery.status}`,
+    );
   });
 
-  it("throw an error if the status is different from shipped", async () => {
+  it("throw an error if update status to shipped but delivery status is delivered", async () => {
+    const user = await createTestUser(DOMAIN, "sale");
+    const token = await login(user.email, user.plainPassword);
+    const delivery = await createTestDelivery(user.id, "teste delivery", "delivered");
+
+    const response = await request(app)
+      .patch(`/deliveries/${delivery.id}/status`)
+      .set("Authorization", `Bearer ${token}`)
+      .send({ status: "shipped" });
+
+    expect(response.status).toBe(400);
+    expect(response.body.message).toBe(`Order delivered. Delivery status: ${delivery.status}`);
+  });
+
+  it("throw an error if update status to processing but delivery status is processing", async () => {
     const user = await createTestUser(DOMAIN, "sale");
     const token = await login(user.email, user.plainPassword);
     const delivery = await createTestDelivery(user.id);
@@ -70,6 +86,40 @@ describe("UpdateStatusDeliveryController", () => {
       .send({ status: "processing" });
 
     expect(response.status).toBe(400);
-    expect(response.body.message).toBe("The status can only be changed to shipped");
+    expect(response.body.message).toBe(
+      `Your status already processing. Delivery status: ${delivery.status}`,
+    );
+  });
+
+  it("throw an error if update status to processing but delivery status is shipped", async () => {
+    const user = await createTestUser(DOMAIN, "sale");
+    const token = await login(user.email, user.plainPassword);
+    const delivery = await createTestDelivery(user.id, "teste delivery", "shipped");
+
+    const response = await request(app)
+      .patch(`/deliveries/${delivery.id}/status`)
+      .set("Authorization", `Bearer ${token}`)
+      .send({ status: "processing" });
+
+    expect(response.status).toBe(400);
+    expect(response.body.message).toBe(
+      `Status cant be update to processing. Delivery status: ${delivery.status}`,
+    );
+  });
+
+  it("throw an error if update status to processing but delivery status is delivered", async () => {
+    const user = await createTestUser(DOMAIN, "sale");
+    const token = await login(user.email, user.plainPassword);
+    const delivery = await createTestDelivery(user.id, "teste delivery", "delivered");
+
+    const response = await request(app)
+      .patch(`/deliveries/${delivery.id}/status`)
+      .set("Authorization", `Bearer ${token}`)
+      .send({ status: "processing" });
+
+    expect(response.status).toBe(400);
+    expect(response.body.message).toBe(
+      `Status cant be update to processing. Delivery status: ${delivery.status}`,
+    );
   });
 });
