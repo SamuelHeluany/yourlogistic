@@ -18,7 +18,7 @@ describe("GetDeliveryLogsByiD", () => {
     await prisma.user.deleteMany({ where: { email: { endsWith: `@${DOMAIN}` } } });
   });
 
-  it("should throw an error if user ID and role differ from those of the delivery", async () => {
+  it("should get delivery logs by id successfully ", async () => {
     const user = await createTestUser(DOMAIN, "sale");
     const token = await login(user.email, user.plainPassword);
     const delivery = await createTestDelivery(user.id, "Teste delivery", "shipped");
