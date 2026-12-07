@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { loginSchema, type LoginFormData } from "@/schema/login";
-//
+import { api } from "@/services/api";
 
 export function Login() {
   const [showPassword, setShowPassword] = useState(false);
@@ -29,16 +29,21 @@ export function Login() {
     try {
       setAuthError(false);
 
-      // Chamada para sua API (ex: POST /sessions)
-      // const response = await api.post("/sessions", data);
-      // localStorage.setItem("@yourlogistic:token", response.data.token);
+      const response = await api.post("/sessions", {
+        email: data.email,
+        password: data.password,
+      });
 
-      console.log("Dados validados:", data);
-      await new Promise((resolve) => setTimeout(resolve, 1200));
+      const { token } = response.data;
+
+      localStorage.setItem("@yourlogistic:toke", token);
+
+      console.log("Dados validados:", response.data);
 
       navigate("/dashboard");
-    } catch {
+    } catch (error) {
       setAuthError(true);
+      console.error("Erro ao realizar login:", error);
     }
   }
 
