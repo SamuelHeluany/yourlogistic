@@ -58,7 +58,8 @@ export function Login() {
                 <Truck className="h-6 w-6 stroke-[1.75]" />
               </div>
               <div className="flex h-12 w-50 items-center">
-                <h2 className="font-bold text-[25px]">Yourlogistic .</h2>
+                <h2 className="font-bold text-[25px]">Yourlogistic</h2>
+                <span className="text-blue-600 text-[25px]">.</span>
               </div>
             </div>
 
