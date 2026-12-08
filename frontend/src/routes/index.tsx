@@ -1,9 +1,7 @@
 import { createBrowserRouter } from "react-router-dom";
 import { Login } from "@/pages/Login";
 import Dashboard from "@/pages/dashboard";
-// import { Dashboard } from "@/pages/Dashboard";
-// import { PrivateRoute } from "@/components/PrivateRoute";
-// import { AppLayout } from "@/layouts/AppLayout";
+import { PrivateRoute } from "./PrivateRoute";
 
 export const router = createBrowserRouter([
   // Rotas Públicas
@@ -11,8 +9,9 @@ export const router = createBrowserRouter([
     path: "/login",
     element: <Login />,
   },
+  // Rotas privadas
   {
-    path: "/dashboard",
-    element: <Dashboard />,
+    element: <PrivateRoute />,
+    children: [{ path: "/dashboard", element: <Dashboard /> }],
   },
 ]);
