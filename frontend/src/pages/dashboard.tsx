@@ -1,211 +1,59 @@
+import { useContext } from "react";
 import { AuthContext } from "@/contexts/AuthContext";
-import { useContext, useState } from "react";
-import { useNavigate, NavLink, Outlet } from "react-router-dom";
-import { Package, ClipboardList, Settings, LogOut, Menu, LayoutGrid } from "lucide-react";
-
-import { Button } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { Package, Clock, Truck, CheckCircle2 } from "lucide-react";
 
 export default function Dashboard() {
-  const { session, remove } = useContext(AuthContext);
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const navigate = useNavigate();
-  console.log("SESSÃO:", session);
+  const { session } = useContext(AuthContext);
 
-  function handleLogout() {
-    remove();
-
-    navigate("/login");
-  }
   return (
-    <div className="min-h-dvh flex flex-col bg-slate-50/70">
-      {/* HEADER SUPERIOR */}
-      <header className="sticky top-0 z-30 h-16 w-full bg-white border-b border-slate-200/80 px-4 sm:px-6 flex items-center justify-between">
-        {/* ESQUERDA: Menu Mobile + Logo */}
-        <div className="flex items-center gap-3">
-          <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
-            <SheetTrigger
-              render={<Button variant="ghost" size="icon" className="lg:hidden text-slate-600" />}
-            >
-              <Menu className="h-5 w-5" />
-            </SheetTrigger>
+    <div className="max-w-5xl mx-auto space-y-6">
+      <div>
+        <h1 className="text-xl font-semibold text-slate-900">Dashboard</h1>
+        <p className="text-sm text-slate-500">
+          Bem-vindo de volta, {session?.user?.name}. Aqui está o resumo das entregas.
+        </p>
+      </div>
 
-            <SheetContent side="left" className="w-64 p-0 flex flex-col">
-              <SheetHeader className="h-16 px-6 flex flex-row items-center border-b border-slate-100">
-                <SheetTitle className="text-left">
-                  <span className="font-bold text-lg tracking-tight text-slate-900">
-                    Yourlogistic<span className="text-blue-600">.</span>
-                  </span>
-                </SheetTitle>
-              </SheetHeader>
-
-              <nav className="flex-1 p-4 space-y-1">
-                <NavLink
-                  to="/dashboard"
-                  onClick={() => setMobileOpen(false)}
-                  className={({ isActive }) =>
-                    `flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
-                      isActive
-                        ? "bg-blue-50 text-blue-600"
-                        : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
-                    }`
-                  }
-                >
-                  <LayoutGrid className="h-4 w-4 shrink-0" />
-                  Dashboard
-                </NavLink>
-                {session?.user?.role === "sale" && (
-                  <NavLink
-                    to="/deliveries"
-                    onClick={() => setMobileOpen(false)}
-                    className={({ isActive }) =>
-                      `flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
-                        isActive
-                          ? "bg-blue-50 text-blue-600"
-                          : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
-                      }`
-                    }
-                  >
-                    <Package className="h-4 w-4 shrink-0" />
-                    Encomendas
-                  </NavLink>
-                )}
-
-                <NavLink
-                  to="/deliveries-logs"
-                  onClick={() => setMobileOpen(false)}
-                  className={({ isActive }) =>
-                    `flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
-                      isActive
-                        ? "bg-blue-50 text-blue-600"
-                        : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
-                    }`
-                  }
-                >
-                  <ClipboardList className="h-4 w-4 shrink-0" />
-                  Logs de Encomendas
-                </NavLink>
-
-                <NavLink
-                  to="/settings"
-                  onClick={() => setMobileOpen(false)}
-                  className={({ isActive }) =>
-                    `flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
-                      isActive
-                        ? "bg-blue-50 text-blue-600"
-                        : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
-                    }`
-                  }
-                >
-                  <Settings className="h-4 w-4 shrink-0" />
-                  Configurações
-                </NavLink>
-              </nav>
-            </SheetContent>
-          </Sheet>
-
-          {/* ESPAÇO DA LOGO */}
-          <div className="flex items-center gap-2.5">
-            {/* <img src="/logo.png" alt="Yourlogistic" className="h-8 w-auto object-contain" /> */}
-            <span className="font-bold text-xl tracking-tight text-slate-900">
-              Yourlogistic<span className="text-blue-600">.</span>
-            </span>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="bg-white p-5 rounded-xl border border-slate-200 flex items-center justify-between">
+          <div>
+            <p className="text-sm text-slate-500">Total</p>
+            <p className="text-2xl font-semibold text-slate-900 mt-1">12</p>
+          </div>
+          <div className="h-10 w-10 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center">
+            <Package className="h-5 w-5" />
           </div>
         </div>
 
-        {/* DIREITA: Nome do Usuário + Logout */}
-        <div className="flex items-center gap-3">
-          <div className="flex items-center gap-2.5">
-            <span className=" sm:inline text-sm font-medium text-slate-900">
-              Olá, {session?.user?.name}
-            </span>
+        <div className="bg-white p-5 rounded-xl border border-slate-200 flex items-center justify-between">
+          <div>
+            <p className="text-sm text-slate-500">Processando</p>
+            <p className="text-2xl font-semibold text-slate-900 mt-1">3</p>
           </div>
-
-          <Separator orientation="vertical" className="h-6 mx-1" />
-
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={handleLogout}
-            className="text-slate-600 hover:text-rose-600 hover:bg-rose-50 cursor-pointer"
-          >
-            <LogOut className="h-4 w-4 sm:mr-2" />
-            <span className="hidden sm:inline">Sair</span>
-          </Button>
+          <div className="h-10 w-10 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center">
+            <Clock className="h-5 w-5" />
+          </div>
         </div>
-      </header>
 
-      {/* CORPO: SIDEBAR ESQUERDO + CONTEÚDO */}
-      <div className="flex-1 flex">
-        <aside className="hidden lg:flex w-64 shrink-0 flex-col bg-white border-r border-slate-200/80">
-          <nav className="flex-1 p-4 space-y-1">
-            <NavLink
-              to="/dashboard"
-              onClick={() => setMobileOpen(false)}
-              className={({ isActive }) =>
-                `flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
-                  isActive
-                    ? "bg-blue-50 text-blue-600"
-                    : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
-                }`
-              }
-            >
-              <LayoutGrid className="h-4 w-4 shrink-0" />
-              Dashboard
-            </NavLink>
-            {session?.user?.role === "sale" && (
-              <NavLink
-                to="/deliveries"
-                onClick={() => setMobileOpen(false)}
-                className={({ isActive }) =>
-                  `flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
-                    isActive
-                      ? "bg-blue-50 text-blue-600"
-                      : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
-                  }`
-                }
-              >
-                <Package className="h-4 w-4 shrink-0" />
-                Encomendas
-              </NavLink>
-            )}
+        <div className="bg-white p-5 rounded-xl border border-slate-200 flex items-center justify-between">
+          <div>
+            <p className="text-sm text-slate-500">Em trânsito</p>
+            <p className="text-2xl font-semibold text-slate-900 mt-1">5</p>
+          </div>
+          <div className="h-10 w-10 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
+            <Truck className="h-5 w-5" />
+          </div>
+        </div>
 
-            <NavLink
-              to="/deliveries-logs"
-              onClick={() => setMobileOpen(false)}
-              className={({ isActive }) =>
-                `flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
-                  isActive
-                    ? "bg-blue-50 text-blue-600"
-                    : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
-                }`
-              }
-            >
-              <ClipboardList className="h-4 w-4 shrink-0" />
-              Logs de Encomendas
-            </NavLink>
-
-            <NavLink
-              to="/settings"
-              onClick={() => setMobileOpen(false)}
-              className={({ isActive }) =>
-                `flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
-                  isActive
-                    ? "bg-blue-50 text-blue-600"
-                    : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
-                }`
-              }
-            >
-              <Settings className="h-4 w-4 shrink-0" />
-              Configurações
-            </NavLink>
-          </nav>
-        </aside>
-
-        <main className="flex-1 p-4 sm:p-6 lg:p-8">
-          <Outlet />
-        </main>
+        <div className="bg-white p-5 rounded-xl border border-slate-200 flex items-center justify-between">
+          <div>
+            <p className="text-sm text-slate-500">Entregues</p>
+            <p className="text-2xl font-semibold text-slate-900 mt-1">4</p>
+          </div>
+          <div className="h-10 w-10 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
+            <CheckCircle2 className="h-5 w-5" />
+          </div>
+        </div>
       </div>
     </div>
   );
