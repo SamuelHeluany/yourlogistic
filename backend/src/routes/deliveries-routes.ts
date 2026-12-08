@@ -6,10 +6,12 @@ import { DeliveryStatusController } from "@/controllers/deliveries/update-delive
 import { GetDeliveriesController } from "@/controllers/deliveries/get-deliveries-controller.js";
 import { UpdateDeliveryController } from "@/controllers/deliveries/update-delivery-controller.js";
 import { DeleteDeliveryController } from "@/controllers/deliveries/delete-delivery-controller.js";
+import { GetDeliveriesByUserId } from "@/controllers/deliveries/get-deliveries-by-userid.js";
 
 export const deliveriesRoutes = Router();
 const deliveriesController = new DeliveriesController();
 const getDeliveriesController = new GetDeliveriesController();
+const getDeliveriesByUserId = new GetDeliveriesByUserId();
 const updateDeliveryController = new UpdateDeliveryController();
 const deliveryStatusController = new DeliveryStatusController();
 const deleteDeliveryController = new DeleteDeliveryController();
@@ -18,6 +20,7 @@ const deleteDeliveryController = new DeleteDeliveryController();
 deliveriesRoutes.use(ensureAuthenticated, verifyUserAuthorization(["sale"]));
 deliveriesRoutes.post("/", deliveriesController.execute);
 deliveriesRoutes.get("/", getDeliveriesController.execute);
+deliveriesRoutes.get("/:user_id", getDeliveriesByUserId.execute);
 
 // rota para dar update no status, passando o id do delivery como params
 deliveriesRoutes.patch("/:delivery_id", ensureAuthenticated, updateDeliveryController.execute);
