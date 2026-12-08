@@ -9,11 +9,13 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { loginSchema, type LoginFormData } from "@/schema/login";
 import { api } from "@/services/api";
+import { useAuth } from "@/hooks/useAuth";
 
 export function Login() {
   const [showPassword, setShowPassword] = useState(false);
   const [authError, setAuthError] = useState(false);
   const navigate = useNavigate();
+  const auth = useAuth();
 
   const {
     register,
@@ -34,10 +36,7 @@ export function Login() {
         password: data.password,
       });
 
-      const { token } = response.data;
-
-      localStorage.setItem("@yourlogistic:toke", token);
-
+      auth.save(response.data);
       console.log("Dados validados:", response.data);
 
       navigate("/dashboard");
