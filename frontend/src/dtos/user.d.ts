@@ -2,7 +2,12 @@ type UserAPIRole = "customer" | "sale";
 
 type UserAPIResponse = {
   token: string;
-  name: string;
-  email: string;
-  role: UserAPIRole;
+  user: {
+    id: string;
+    name: string;
+    email: string;
+    role: UserAPIRole;
+    createdAt: string;
+    updatedAt: string;
+  };
 };
