@@ -24,10 +24,15 @@ function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
         Dashboard
       </NavLink>
 
-      {session?.user?.role === "sale" && (
+      {session?.user?.role === "sale" ? (
         <NavLink to="/deliveries" onClick={onNavigate} className={linkClass}>
           <Package className="h-4 w-4 shrink-0" />
           Encomendas
+        </NavLink>
+      ) : (
+        <NavLink to="/customer-deliveries" onClick={onNavigate} className={linkClass}>
+          <Package className="h-4 w-4 shrink-0" />
+          Minhas encomendas
         </NavLink>
       )}
 

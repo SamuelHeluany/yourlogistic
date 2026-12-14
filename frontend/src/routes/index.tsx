@@ -3,8 +3,10 @@ import { Login } from "@/pages/Login";
 
 import { PrivateRoute } from "./PrivateRoute";
 import { AppLayout } from "@/layouts/AppLayout"; // ajuste o caminho se salvou em outra pasta
-import Dashboard from "@/pages/dashboard";
+
 import Deliveries from "@/pages/Deliveries";
+import CustomerDeliveries from "@/pages/CustomerDeliveries";
+import Dashboard from "@/pages/Dashboard";
 
 export const router = createBrowserRouter([
   // Rotas Públicas
@@ -22,6 +24,7 @@ export const router = createBrowserRouter([
         element: <AppLayout />,
         children: [
           { path: "/", element: <Navigate to="/dashboard" replace /> },
+          { path: "/customer-deliveries", element: <CustomerDeliveries /> },
           { path: "/dashboard", element: <Dashboard /> },
           { path: "/deliveries", element: <Deliveries /> },
         ],
