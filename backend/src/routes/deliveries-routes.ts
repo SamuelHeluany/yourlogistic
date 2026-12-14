@@ -16,11 +16,11 @@ const updateDeliveryController = new UpdateDeliveryController();
 const deliveryStatusController = new DeliveryStatusController();
 const deleteDeliveryController = new DeleteDeliveryController();
 // adiciona a todas as rotas de delivery o middleware de autenticação do usuário, ou seja, requer o JWT TOKEN
+deliveriesRoutes.get("/:user_id", ensureAuthenticated, getDeliveriesByUserId.execute);
 // adiciona tambem a autorização do usuario, se ele for usuario com a role sale(vendedor), ele vai poder executar a rota deliveries
 deliveriesRoutes.use(ensureAuthenticated, verifyUserAuthorization(["sale"]));
 deliveriesRoutes.post("/", deliveriesController.execute);
 deliveriesRoutes.get("/", getDeliveriesController.execute);
-deliveriesRoutes.get("/:user_id", getDeliveriesByUserId.execute);
 
 // rota para dar update no status, passando o id do delivery como params
 deliveriesRoutes.patch("/:delivery_id", ensureAuthenticated, updateDeliveryController.execute);
