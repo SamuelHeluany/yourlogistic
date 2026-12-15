@@ -80,7 +80,7 @@ export default function CustomerDashboard() {
         </div>
       </div>
       {/* COLUNA DIREITA: Título Suas encomendas + Lista */}
-      <CustomerDeliveries className="max-w-none mx-0 flex-1 w-full min-w-0 " />
+      <CustomerDeliveries className="max-w-none mx-0 flex-1 w-full min-w-0" showDates={false} />
     </div>
   );
 }

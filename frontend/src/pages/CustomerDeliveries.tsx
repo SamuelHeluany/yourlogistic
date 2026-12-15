@@ -5,6 +5,12 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { api } from "@/services/api";
 import { AuthContext } from "@/contexts/AuthContext";
+import { cn } from "cn";
+
+interface CustomerDeliveriesProps {
+  className?: string;
+  showDates?: boolean;
+}
 
 interface DeliveryLog {
   id: string;
@@ -12,15 +18,19 @@ interface DeliveryLog {
   createdAt: string;
 }
 
-interface Delivery {
+export interface Delivery {
   id: string;
   description: string;
   customerName: string;
   status: "processing" | "shipped" | "delivered";
   createdAt: string;
+  updatedAt: string;
 }
 
-export default function CustomerDeliveries() {
+export default function CustomerDeliveries({
+  className,
+  showDates = true,
+}: CustomerDeliveriesProps) {
   const { session } = useContext(AuthContext);
   const [openId, setOpenId] = useState<string | null>(null);
   const [deliveries, setDeliveries] = useState<Delivery[]>([]);
@@ -67,20 +77,27 @@ export default function CustomerDeliveries() {
   }
 
   return (
-    <div className="max-w-4xl mx-auto space-y-6">
+    <div className={cn("max-w-8xl mx-auto space-y-6 flex flex-col", className)}>
       <div>
         <h1 className="text-xl font-semibold text-slate-900">Suas encomendas</h1>
         <p className="text-sm text-slate-500">Acompanhe suas encomendas.</p>
       </div>
 
-      <div className="bg-white rounded-xl border border-slate-200 divide-y divide-slate-100 overflow-hidden">
+      <div className="flex-1 bg-white rounded-xl border border-slate-200 divide-y divide-slate-100 overflow-hidden flex flex-col justify-between">
         {deliveries.map((delivery) => {
           const isOpen = openId === delivery.id;
 
           return (
             <div key={delivery.id}>
               {/* LINHA DO PEDIDO */}
-              <div className="flex items-center justify-between gap-4 p-4 hover:bg-slate-50/80 transition-colors">
+              <div
+                className={
+                  showDates
+                    ? "grid grid-cols-1 md:grid-cols-[1fr_140px_140px_150px] items-center gap-4 p-4 hover:bg-slate-50/80 transition-colors"
+                    : "flex items-center justify-between gap-4 p-4 hover:bg-slate-50/80 transition-colors"
+                }
+              >
+                {/* COLUNA 1: Ícone + Descrição (ocupa o espaço flexível 1fr) */}
                 <div className="flex items-center gap-3.5 min-w-0">
                   <div className="h-10 w-10 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center shrink-0">
                     {delivery.status === "processing" && <Package className="h-5 w-5" />}
@@ -92,8 +109,15 @@ export default function CustomerDeliveries() {
                     <p className="text-sm font-medium text-slate-900 truncate">
                       {delivery.description}
                     </p>
-                    <p className="text-xs text-slate-500 truncate mt-0.5">
-                      {session?.user?.name} -{" "}
+                    <p className="text-xs text-slate-500 truncate mt-0.5">{session?.user?.name}</p>
+                  </div>
+                </div>
+
+                {/* COLUNA 2: Criado (largura fixa de 140px) */}
+                {showDates && (
+                  <div className="hidden md:block">
+                    <p className="text-xs text-slate-400">Criado</p>
+                    <p className="text-xs font-medium text-slate-700 mt-0.5 tabular-nums">
                       {new Date(delivery.createdAt).toLocaleString("pt-BR", {
                         day: "2-digit",
                         month: "2-digit",
@@ -103,9 +127,26 @@ export default function CustomerDeliveries() {
                       })}
                     </p>
                   </div>
-                </div>
+                )}
 
-                <div className="flex items-center gap-2.5 shrink-0">
+                {showDates && (
+                  //  COLUNA 3: Última atualização (largura fixa de 140px)
+                  <div className="hidden md:block">
+                    <p className="text-xs text-slate-400">Última atualização</p>
+                    <p className="text-xs font-medium text-slate-700 mt-0.5 tabular-nums">
+                      {new Date(delivery.updatedAt).toLocaleString("pt-BR", {
+                        day: "2-digit",
+                        month: "2-digit",
+                        year: "numeric",
+                        hour: "2-digit",
+                        minute: "2-digit",
+                      })}
+                    </p>
+                  </div>
+                )}
+
+                {/* COLUNA 4: Badge + Seta (largura fixa de 150px) */}
+                <div className="flex items-center justify-between md:justify-end gap-2.5">
                   {delivery.status === "processing" && (
                     <Badge
                       variant="outline"
@@ -145,7 +186,6 @@ export default function CustomerDeliveries() {
                   </Button>
                 </div>
               </div>
-
               {/* DROPDOWN EMBAIXO DO PEDIDO */}
               {isOpen && (
                 <div className="px-4 pb-4 pt-2 bg-slate-50/70 border-t border-slate-100">
