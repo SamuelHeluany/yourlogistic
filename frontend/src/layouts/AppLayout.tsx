@@ -1,7 +1,7 @@
 import { AuthContext } from "@/contexts/AuthContext";
 import { useContext, useState } from "react";
 import { useNavigate, NavLink, Outlet } from "react-router-dom";
-import { Package, ClipboardList, Settings, LogOut, Menu, LayoutGrid } from "lucide-react";
+import { Package, Settings, LogOut, Menu, LayoutGrid } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
@@ -35,11 +35,6 @@ function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
           Minhas encomendas
         </NavLink>
       )}
-
-      <NavLink to="/deliveries-logs" onClick={onNavigate} className={linkClass}>
-        <ClipboardList className="h-4 w-4 shrink-0" />
-        Logs de Encomendas
-      </NavLink>
 
       <NavLink to="/settings" onClick={onNavigate} className={linkClass}>
         <Settings className="h-4 w-4 shrink-0" />
