@@ -12,7 +12,7 @@ interface CustomerDeliveriesProps {
   showDates?: boolean;
 }
 
-interface DeliveryLog {
+export interface DeliveryLog {
   id: string;
   description: string;
   createdAt: string;
