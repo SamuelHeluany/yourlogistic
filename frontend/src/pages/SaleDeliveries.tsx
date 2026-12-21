@@ -7,13 +7,8 @@ import { Badge } from "@/components/ui/badge";
 import { AuthContext } from "@/contexts/AuthContext";
 import { api } from "@/services/api";
 import { cn } from "cn";
-import type { DeliveryLog } from "./CustomerDeliveries";
+import type { DeliveriesProps, DeliveryLog } from "./CustomerDeliveries";
 import CreateDelivery from "@/components/CreateDelivery";
-
-interface SaleDeliveriesProps {
-  className?: string;
-  showDates?: boolean;
-}
 
 export interface allDeliveriesProps {
   id: string;
@@ -26,14 +21,17 @@ export interface allDeliveriesProps {
   };
 }
 
-export default function SaleDeliveries({ className, showDates = true }: SaleDeliveriesProps) {
+export default function SaleDeliveries({
+  className,
+  showDates = true,
+  showCreateButton = true,
+}: DeliveriesProps) {
   const { session } = useContext(AuthContext);
   const [openId, setOpenId] = useState<string | null>(null);
   const [allDeliveries, setAllDeliveries] = useState<allDeliveriesProps[]>([]);
   const [deliveryLogs, setDeliveryLogs] = useState<DeliveryLog[]>([]);
   const [currentPage, setCurrentPage] = useState(1);
-  const itemsPerPage = 6; // quantidade de encomendas por página
-
+  const itemsPerPage = 5; // quantidade de encomendas por página
   const [refreshKey, setRefreshKey] = useState(0);
 
   useEffect(() => {
@@ -88,7 +86,7 @@ export default function SaleDeliveries({ className, showDates = true }: SaleDeli
           <h1 className="text-xl font-semibold text-slate-900">Encomendas</h1>
           <p className="text-sm text-slate-500">Gerencie e acompanhe os pedidos cadastrados.</p>
         </div>
-        <CreateDelivery onCreated={() => setRefreshKey((prev) => prev + 1)} />
+        {showCreateButton && <CreateDelivery onCreated={() => setRefreshKey((prev) => prev + 1)} />}
       </div>
 
       <div className="flex-1 bg-white rounded-xl border border-slate-200 divide-y divide-slate-100 overflow-hidden flex flex-col justify-between">
@@ -105,7 +103,7 @@ export default function SaleDeliveries({ className, showDates = true }: SaleDeli
                     : "flex items-center justify-between gap-4 p-4 hover:bg-slate-50/80 transition-colors"
                 }
               >
-                {/* COLUNA 1: Ícone + Descrição (ocupa o espaço flexível 1fr) */}
+                {/* COLUNA 1: ICONE STATUS */}
                 <div className="flex items-center gap-3.5 min-w-0">
                   <div className="h-10 w-10 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center shrink-0">
                     {delivery.status === "processing" && <Package className="h-5 w-5" />}
@@ -121,8 +119,8 @@ export default function SaleDeliveries({ className, showDates = true }: SaleDeli
                   </div>
                 </div>
 
+                {/* COLUNA 2: DATES*/}
                 {showDates && (
-                  // {/* COLUNA 2: Criado (largura fixa de 140px) */}
                   <div className="hidden md:block">
                     <p className="text-xs text-slate-400">Criado</p>
                     <p className="text-xs font-medium text-slate-700 mt-0.5 tabular-nums">
@@ -138,7 +136,6 @@ export default function SaleDeliveries({ className, showDates = true }: SaleDeli
                 )}
 
                 {showDates && (
-                  // {/* //  COLUNA 3: Última atualização (largura fixa de 140px) */}
                   <div className="hidden md:block">
                     <p className="text-xs text-slate-400">Última atualização</p>
                     <p className="text-xs font-medium text-slate-700 mt-0.5 tabular-nums">
@@ -153,7 +150,7 @@ export default function SaleDeliveries({ className, showDates = true }: SaleDeli
                   </div>
                 )}
 
-                {/* COLUNA 4: Badge + Seta (largura fixa de 150px) */}
+                {/* COLUNA3: status badge */}
                 <div className="flex items-center justify-between md:justify-end gap-2.5">
                   {delivery.status === "processing" && (
                     <Badge
@@ -237,11 +234,13 @@ export default function SaleDeliveries({ className, showDates = true }: SaleDeli
                       <p className="text-xs text-slate-400">Sem histórico de rastreio.</p>
                     ) : (
                       <div className="relative pl-5 space-y-4 before:absolute before:left-1.25 before:top-1.5 before:bottom-1.5 before:w-px before:bg-slate-200">
-                        {deliveryLogs.map((log) => (
-                          <div key={log.id} className="relative">
+                        {deliveryLogs.map((log, index) => (
+                          <div key={`${log.updatedAt}-${index}`} className="relative">
                             <span className="absolute -left-5 top-1.5 h-2.5 w-2.5 rounded-full ring-4 ring-white bg-blue-600" />
                             <p className="text-sm text-slate-800">{log.description}</p>
-                            <p className="text-xs text-slate-400">{log.createdAt}</p>
+                            <p className="text-xs text-slate-400">
+                              {new Date(log.updatedAt).toLocaleString("pt-BR")}
+                            </p>
                           </div>
                         ))}
                       </div>
