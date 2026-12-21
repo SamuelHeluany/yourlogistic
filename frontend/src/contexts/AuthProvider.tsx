@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { AuthContext } from "./AuthContext";
 
-const LOCAL_STORAGE_KEY = "@yourlogistic:user";
+export const LOCAL_STORAGE_KEY = "@yourlogistic:user";
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   // armazena informação do usuario quando ta logado
