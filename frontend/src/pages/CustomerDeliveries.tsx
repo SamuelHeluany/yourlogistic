@@ -7,15 +7,23 @@ import { api } from "@/services/api";
 import { AuthContext } from "@/contexts/AuthContext";
 import { cn } from "cn";
 
-interface CustomerDeliveriesProps {
+export interface DeliveriesProps {
   className?: string;
   showDates?: boolean;
+  showCreateButton?: boolean;
+}
+
+export interface DeliveryLogItem {
+  description: string;
+  updatedAt: string;
 }
 
 export interface DeliveryLog {
   id: string;
   description: string;
   createdAt: string;
+  updatedAt: string;
+  logs: DeliveryLogItem[];
 }
 
 export interface Delivery {
@@ -27,10 +35,7 @@ export interface Delivery {
   updatedAt: string;
 }
 
-export default function CustomerDeliveries({
-  className,
-  showDates = true,
-}: CustomerDeliveriesProps) {
+export default function CustomerDeliveries({ className, showDates = true }: DeliveriesProps) {
   const { session } = useContext(AuthContext);
   const [openId, setOpenId] = useState<string | null>(null);
   const [deliveries, setDeliveries] = useState<Delivery[]>([]);
@@ -97,7 +102,7 @@ export default function CustomerDeliveries({
                     : "flex items-center justify-between gap-4 p-4 hover:bg-slate-50/80 transition-colors"
                 }
               >
-                {/* COLUNA 1: Ícone + Descrição (ocupa o espaço flexível 1fr) */}
+                {/* COLUNA 1: STATUS ÍCONE*/}
                 <div className="flex items-center gap-3.5 min-w-0">
                   <div className="h-10 w-10 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center shrink-0">
                     {delivery.status === "processing" && <Package className="h-5 w-5" />}
@@ -113,7 +118,7 @@ export default function CustomerDeliveries({
                   </div>
                 </div>
 
-                {/* COLUNA 2: Criado (largura fixa de 140px) */}
+                {/* COLUNA 2: DATAS */}
                 {showDates && (
                   <div className="hidden md:block">
                     <p className="text-xs text-slate-400">Criado</p>
@@ -130,7 +135,6 @@ export default function CustomerDeliveries({
                 )}
 
                 {showDates && (
-                  //  COLUNA 3: Última atualização (largura fixa de 140px)
                   <div className="hidden md:block">
                     <p className="text-xs text-slate-400">Última atualização</p>
                     <p className="text-xs font-medium text-slate-700 mt-0.5 tabular-nums">
@@ -145,7 +149,7 @@ export default function CustomerDeliveries({
                   </div>
                 )}
 
-                {/* COLUNA 4: Badge + Seta (largura fixa de 150px) */}
+                {/* STATUS BADGE */}
                 <div className="flex items-center justify-between md:justify-end gap-2.5">
                   {delivery.status === "processing" && (
                     <Badge
@@ -229,11 +233,13 @@ export default function CustomerDeliveries({
                       <p className="text-xs text-slate-400">Sem histórico de rastreio.</p>
                     ) : (
                       <div className="relative pl-5 space-y-4 before:absolute before:left-1.25 before:top-1.5 before:bottom-1.5 before:w-px before:bg-slate-200">
-                        {deliveryLogs.map((log) => (
-                          <div key={log.id} className="relative">
+                        {deliveryLogs.map((log, index) => (
+                          <div key={`${log.updatedAt}-${index}`} className="relative">
                             <span className="absolute -left-5 top-1.5 h-2.5 w-2.5 rounded-full ring-4 ring-white bg-blue-600" />
                             <p className="text-sm text-slate-800">{log.description}</p>
-                            <p className="text-xs text-slate-400">{log.createdAt}</p>
+                            <p className="text-xs text-slate-400">
+                              {new Date(log.updatedAt).toLocaleString("pt-BR")}
+                            </p>
                           </div>
                         ))}
                       </div>
