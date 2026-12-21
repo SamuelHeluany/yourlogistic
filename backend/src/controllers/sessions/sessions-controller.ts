@@ -26,11 +26,11 @@ export class SessionsController {
         throw new AppError("Invalid email or password", 401);
       }
 
-      const { secret, expiresIn } = authConfig.jwt;
+      const { secret } = authConfig.jwt;
 
       const token = jwt.sign({ role: user.role ?? "costumer" }, secret, {
         subject: user.id,
-        expiresIn,
+        expiresIn: "1d",
       });
 
       const { password: hashedPassword, ...userWithoutPassword } = user;
