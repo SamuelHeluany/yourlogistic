@@ -40,6 +40,8 @@ export default function CustomerDeliveries({ className, showDates = true }: Deli
   const [openId, setOpenId] = useState<string | null>(null);
   const [deliveries, setDeliveries] = useState<Delivery[]>([]);
   const [deliveryLogs, setDeliveryLogs] = useState<DeliveryLog[]>([]);
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 5; // quantidade de encomendas por página
 
   useEffect(() => {
     if (!session?.user?.id) return;
@@ -81,6 +83,10 @@ export default function CustomerDeliveries({ className, showDates = true }: Deli
     }
   }
 
+  const totalPages = Math.max(1, Math.ceil(deliveries.length / itemsPerPage));
+  const startIndex = (currentPage - 1) * itemsPerPage;
+  const paginatedDeliveries = deliveries.slice(startIndex, startIndex + itemsPerPage);
+
   return (
     <div className={cn("max-w-8xl mx-auto space-y-6 flex flex-col", className)}>
       <div>
@@ -88,8 +94,8 @@ export default function CustomerDeliveries({ className, showDates = true }: Deli
         <p className="text-sm text-slate-500">Acompanhe suas encomendas.</p>
       </div>
 
-      <div className="flex-1 bg-white rounded-xl border border-slate-200 divide-y divide-slate-100 overflow-hidden flex flex-col justify-between">
-        {deliveries.map((delivery) => {
+      <div className="flex-1 bg-white rounded-xl border border-slate-200 divide-y divide-slate-100 overflow-hidden flex flex-col justify-start">
+        {paginatedDeliveries.map((delivery) => {
           const isOpen = openId === delivery.id;
 
           return (
@@ -251,6 +257,45 @@ export default function CustomerDeliveries({ className, showDates = true }: Deli
           );
         })}
       </div>
+      {/* PAGINAÇÃO */}
+      {totalPages > 1 && (
+        <div className="flex items-center justify-between pt-2">
+          <p className="text-xs text-slate-500">
+            Página <span className="font-medium text-slate-700">{currentPage}</span> de{" "}
+            <span className="font-medium text-slate-700">{totalPages}</span>
+          </p>
+
+          <div className="flex items-center gap-2">
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => {
+                setCurrentPage((prev) => Math.max(prev - 1, 1));
+                setOpenId(null); // fecha qualquer dropdown aberto ao trocar de página
+              }}
+              disabled={currentPage === 1}
+              className="h-8 text-xs cursor-pointer"
+            >
+              Anterior
+            </Button>
+
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => {
+                setCurrentPage((prev) => Math.min(prev + 1, totalPages));
+                setOpenId(null);
+              }}
+              disabled={currentPage === totalPages}
+              className="h-8 text-xs cursor-pointer"
+            >
+              Próxima
+            </Button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
