@@ -8,7 +8,7 @@ export const api = axios.create({
 
 // PEGA O TOKEN E SE FOR VALIDO, AUTOTIZA COM BEARER TOKEN
 api.interceptors.request.use((config) => {
-  const storedUser = localStorage.getItem("@yourlogistic:user");
+  const storedUser = localStorage.getItem(LOCAL_STORAGE_KEY);
 
   if (storedUser) {
     const { token } = JSON.parse(storedUser);
