@@ -89,7 +89,7 @@ export default function SaleDeliveries({
         {showCreateButton && <CreateDelivery onCreated={() => setRefreshKey((prev) => prev + 1)} />}
       </div>
 
-      <div className="flex-1 bg-white rounded-xl border border-slate-200 divide-y divide-slate-100 overflow-hidden flex flex-col justify-between">
+      <div className="flex-1 bg-white rounded-xl border border-slate-200 divide-y divide-slate-100 overflow-hidden flex flex-col justify-start">
         {paginatedDeliveries.map((delivery) => {
           const isOpen = openId === delivery.id;
 
@@ -254,7 +254,7 @@ export default function SaleDeliveries({
       </div>
       {/* PAGINAÇÃO */}
       {totalPages > 1 && (
-        <div className="flex items-center justify-between pt-2">
+        <div className="flex items-center justify-between pt-2 ">
           <p className="text-xs text-slate-500">
             Página <span className="font-medium text-slate-700">{currentPage}</span> de{" "}
             <span className="font-medium text-slate-700">{totalPages}</span>
