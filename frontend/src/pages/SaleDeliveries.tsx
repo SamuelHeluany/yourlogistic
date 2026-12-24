@@ -9,6 +9,7 @@ import { api } from "@/services/api";
 import { cn } from "cn";
 import type { DeliveriesProps, DeliveryLog } from "./CustomerDeliveries";
 import CreateDelivery from "@/components/CreateDelivery";
+import DeliveryStatusButton from "@/components/deliveryStatusButton";
 
 export interface allDeliveriesProps {
   id: string;
@@ -99,7 +100,7 @@ export default function SaleDeliveries({
               <div
                 className={
                   showDates
-                    ? "grid grid-cols-1 md:grid-cols-[1fr_140px_140px_150px] items-center gap-4 p-4 hover:bg-slate-50/80 transition-colors"
+                    ? "grid grid-cols-1 md:grid-cols-[1fr_150px_200px_220px] items-center gap-4 p-4 hover:bg-slate-50/80 transition-colors"
                     : "flex items-center justify-between gap-4 p-4 hover:bg-slate-50/80 transition-colors"
                 }
               >
@@ -163,7 +164,7 @@ export default function SaleDeliveries({
 
                   {delivery.status === "shipped" && (
                     <Badge variant="outline" className="bg-blue-50 text-blue-700 border-blue-200">
-                      Enviado
+                      Em trânsito
                     </Badge>
                   )}
 
@@ -172,9 +173,15 @@ export default function SaleDeliveries({
                       variant="outline"
                       className="bg-emerald-50 text-emerald-700 border-emerald-200"
                     >
-                      Entregue
+                      <div className="flex">Entregue</div>
                     </Badge>
                   )}
+                  <div className="flex w-full justify-end">
+                    <DeliveryStatusButton
+                      deliveryId={delivery.id}
+                      currentStatus={delivery.status}
+                    />
+                  </div>
 
                   <Button
                     type="button"
@@ -191,6 +198,7 @@ export default function SaleDeliveries({
                   </Button>
                 </div>
               </div>
+
               {/* DROPDOWN EMBAIXO DO PEDIDO */}
               {isOpen && (
                 <div className="px-4 pb-4 pt-2 bg-slate-50/70 border-t border-slate-100">
@@ -211,7 +219,7 @@ export default function SaleDeliveries({
                         }`}
                       >
                         <Truck className="h-4 w-4 shrink-0" />
-                        <span>Enviado</span>
+                        <span>Em trânsito</span>
                       </div>
 
                       <div
@@ -237,7 +245,18 @@ export default function SaleDeliveries({
                         {deliveryLogs.map((log, index) => (
                           <div key={`${log.updatedAt}-${index}`} className="relative">
                             <span className="absolute -left-5 top-1.5 h-2.5 w-2.5 rounded-full ring-4 ring-white bg-blue-600" />
-                            <p className="text-sm text-slate-800">{log.description}</p>
+                            <p className="text-sm text-slate-800">
+                              {log.description === "shipped" ? (
+                                "Saiu do local de destino"
+                              ) : (
+                                <>
+                                  {delivery.status == "delivered"
+                                    ? "Entregue ao destinatário"
+                                    : `Em trânsito - ${log.description}`}
+                                </>
+                              )}
+                              {/* {log.description} */}
+                            </p>
                             <p className="text-xs text-slate-400">
                               {new Date(log.updatedAt).toLocaleString("pt-BR")}
                             </p>
