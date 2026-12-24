@@ -84,7 +84,7 @@ export default function SaleDashboard() {
       </div>
       {/* GET DAS ENCOMENDAS */}
       <SaleDeliveries
-        className="max-w-none mx-0 mt-5 flex-1 w-full min-w-0"
+        className="max-w-none mx-0 flex-1 w-full min-w-0"
         showDates={false}
         showCreateButton={false}
       />
